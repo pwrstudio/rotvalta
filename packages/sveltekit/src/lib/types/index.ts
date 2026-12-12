@@ -1,5 +1,5 @@
-import type { SanityImageCrop, SanityImageHotspot } from '@sanity-types';
-import { internalGroqTypeReferenceTo } from '@sanity-types';
+import type { SanityImageCrop, SanityImageHotspot } from '#lib/types/sanity.types.ts';
+import { internalGroqTypeReferenceTo } from '#lib/types/sanity.types.ts';
 
 export type Labels = {
     archivalNotes: {

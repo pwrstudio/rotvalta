@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { LANGUAGE } from "$lib/enums"
-  import type { Labels } from "$lib/types"
-  import type { ArchivalNote, FieldNote } from "@sanity-types"
+  import { LANGUAGE } from "#lib/enums/index.ts"
+  import type { Labels } from "#lib/types/index.ts"
+  import type { ArchivalNote, FieldNote } from "#lib/types/sanity.types.ts"
 
-  import NoteItem from "$lib/components/Notes/NoteItem.svelte"
+  import NoteItem from "#lib/components/Notes/NoteItem.svelte"
 
   export let language: LANGUAGE
   export let fieldNotes: FieldNote[]
@@ -49,9 +49,7 @@
   </div>
 </div>
 
-<style lang="scss">
-  @import "../../styles/index.scss";
-
+<style>
   .notes {
     height: 100dvh;
     position: relative;

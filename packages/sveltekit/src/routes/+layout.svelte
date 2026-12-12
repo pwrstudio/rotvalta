@@ -6,23 +6,23 @@
     Page,
     FieldNote,
     Conversation,
-  } from "@sanity-types"
-  import type { Labels } from "$lib/types"
+  } from "#lib/types/sanity.types.ts"
+  import type { Labels } from "#lib/types/index.ts"
   import {
     conversationsActive,
     languageStore,
     horizonallyScrolled,
     showLeftArrow,
-  } from "$lib/stores"
+  } from "#lib/stores/index.ts"
 
-  import About from "$lib/components/About/About.svelte"
-  import AboutPhone from "$lib/components/About/AboutPhone.svelte"
-  import Notes from "$lib/components/Notes/Notes.svelte"
-  import Conversations from "$lib/components/Conversations/Conversations.svelte"
-  import LanguageSwitch from "$lib/components/LanguageSwitch/LanguageSwitch.svelte"
-  import NavBar from "$lib/components/Navigation/NavBar.svelte"
-  import ScrollIndicator from "$lib/components/Navigation/ScrollIndicator.svelte"
-  import PhoneMenu from "$lib/components/Navigation/PhoneMenu.svelte"
+  import About from "#lib/components/About/About.svelte"
+  import AboutPhone from "#lib/components/About/AboutPhone.svelte"
+  import Notes from "#lib/components/Notes/Notes.svelte"
+  import Conversations from "#lib/components/Conversations/Conversations.svelte"
+  import LanguageSwitch from "#lib/components/LanguageSwitch/LanguageSwitch.svelte"
+  import NavBar from "#lib/components/Navigation/NavBar.svelte"
+  import ScrollIndicator from "#lib/components/Navigation/ScrollIndicator.svelte"
+  import PhoneMenu from "#lib/components/Navigation/PhoneMenu.svelte"
 
   let scrollContainer: HTMLDivElement
 
@@ -91,16 +91,14 @@
 
 <slot />
 
-<style lang="scss">
-  @import "../lib/styles/index.scss";
-
+<style>
   .above-fold {
     height: 100dvh;
     width: 100dvw;
     position: relative;
     overflow: hidden;
 
-    @include screen-size("phone") {
+    @media (max-width: 800px) {
       flex-wrap: wrap;
       height: 200dvh;
     }

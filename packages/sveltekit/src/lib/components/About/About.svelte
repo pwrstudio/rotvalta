@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { LANGUAGE } from "$lib/enums"
-  import type { Homepage } from "@sanity-types"
-  import { renderBlockText } from "$lib/modules/sanity"
-  import Logos from "$lib/components/About/Logos.svelte"
+  import { LANGUAGE } from "#lib/enums/index.ts"
+  import type { Homepage } from "#lib/types/sanity.types.ts"
+  import { renderBlockText } from "#lib/modules/sanity/index.ts"
+  import Logos from "#lib/components/About/Logos.svelte"
 
   export let language: LANGUAGE
   export let homepage: Homepage
@@ -39,9 +39,7 @@
   </div>
 </div>
 
-<style lang="scss">
-  @import "../../styles/index.scss";
-
+<style>
   .about {
     height: 100%;
     margin-right: var(--total-margin);
@@ -53,7 +51,7 @@
     justify-content: center;
     align-items: center;
 
-    @include screen-size("phone") {
+    @media (max-width: 800px) {
       display: none;
     }
 
@@ -67,12 +65,6 @@
 
       .divider {
         font-size: var(--font-size-large);
-      }
-    }
-
-    .content {
-      .read-more {
-        float: right;
       }
     }
   }

@@ -8,7 +8,7 @@
   <line x1="20" y1="4" x2="4" y2="20" />
 </svg>
 
-<style lang="scss">
+<style>
   svg {
     line {
       stroke: currentColor;

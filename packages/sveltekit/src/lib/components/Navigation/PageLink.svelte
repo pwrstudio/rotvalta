@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { LANGUAGE } from "$lib/enums"
-  import type { Page } from "@sanity-types"
+  import { LANGUAGE } from "#lib/enums/index.ts"
+  import type { Page } from "#lib/types/sanity.types.ts"
 
   export let language: LANGUAGE
   export let page: Page
@@ -14,7 +14,7 @@
 
 <a class="page-link" {href} data-sveltekit-noscroll>{title}</a>
 
-<style lang="scss">
+<style>
   .page-link {
     margin-right: 20px;
     color: var(--foreground-color);

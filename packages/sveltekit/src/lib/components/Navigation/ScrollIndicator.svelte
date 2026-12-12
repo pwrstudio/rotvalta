@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { showLeftArrow } from "$lib/stores"
-  import ArrowRight from "$lib/components/Graphics/ArrowRight.svelte"
-  import ArrowLeft from "$lib/components/Graphics/ArrowLeft.svelte"
+  import { showLeftArrow } from "#lib/stores/index.ts"
+  import ArrowRight from "#lib/components/Graphics/ArrowRight.svelte"
+  import ArrowLeft from "#lib/components/Graphics/ArrowLeft.svelte"
   import { fade } from "svelte/transition"
 
   export let scrollContainer: HTMLDivElement
@@ -52,9 +52,7 @@
   </button>
 {/if}
 
-<style lang="scss">
-  @import "../../styles/index.scss";
-
+<style>
   .scroll-indicator {
     position: absolute;
     pointer-events: auto;
@@ -69,14 +67,14 @@
     border: 0;
     outline: none;
 
-    @include screen-size("phone") {
+    @media (max-width: 800px) {
       top: 75%;
     }
 
     &.right {
       right: -50px;
 
-      @include screen-size("phone") {
+      @media (max-width: 800px) {
         right: -25px;
       }
     }
@@ -84,7 +82,7 @@
     &.left {
       left: -50px;
 
-      @include screen-size("phone") {
+      @media (max-width: 800px) {
         left: -25px;
       }
     }

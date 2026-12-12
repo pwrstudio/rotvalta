@@ -7,14 +7,12 @@
   <polyline points="130,50 70,100 130,150" />
 </svg>
 
-<style lang="scss">
-  @import "../../styles/index.scss";
-
+<style>
   svg {
     width: 200px;
     height: 200px;
 
-    @include screen-size("phone") {
+    @media (max-width: 800px) {
       width: 100px;
       height: 100px;
     }

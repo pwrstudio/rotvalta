@@ -30,9 +30,7 @@
   {@html videoEmbedCode}
 </div>
 
-<style lang="scss">
-  @import "../../styles/index.scss";
-
+<style>
   .video-player {
     width: 720px;
     max-width: 100%;
@@ -43,7 +41,7 @@
     height: auto;
     max-height: 80dvh;
 
-    @include screen-size("phone") {
+    @media (max-width: 800px) {
       max-width: unset;
       width: 80dvw;
     }

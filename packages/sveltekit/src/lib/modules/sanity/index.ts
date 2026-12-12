@@ -1,7 +1,7 @@
 import { createClient } from "@sanity/client"
-import blocksToHtml from '@sanity/block-content-to-html'
-import imageUrlBuilder from '@sanity/image-url'
-import { SANITY_ID } from "$lib/constants";
+import { toHTML, uriLooksSafe, type PortableTextHtmlComponents } from '@portabletext/to-html'
+import { createImageUrlBuilder } from '@sanity/image-url'
+import { SANITY_ID } from "#lib/constants/index.ts";
 
 export const client = createClient({
     projectId: SANITY_ID,
@@ -11,15 +11,8 @@ export const client = createClient({
     apiVersion: '2024-09-09',
 })
 
-const h = blocksToHtml.h
-
 export const renderBlockText = (blocks: any) =>
-    blocksToHtml({
-        blocks: blocks,
-        serializers: serializers,
-        projectId: SANITY_ID,
-        dataset: 'production',
-    })
+    toHTML(blocks ?? [], { components, onMissingComponent: false })
 
 export const toPlainText = (blocks: any[]) => {
     return (
@@ -34,44 +27,39 @@ export const toPlainText = (blocks: any[]) => {
     )
 }
 
-const builder = imageUrlBuilder(client)
+const builder = createImageUrlBuilder(client)
 
 export const urlFor = (source: any) => builder.image(source)
 
-interface BlockProps {
-    node: {
-        style?: string;
-    };
-    children: any[];
+const HTML_ESCAPES: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#x27;'
 }
 
-interface LinkProps {
-    mark: {
-        href: string;
-    };
-    children: any[];
-}
+// The library's own escapeHTML also turns runs of spaces into &nbsp;, which we don't want.
+const escapeHTML = (str: string) => str.replace(/[&<>"']/g, (char) => HTML_ESCAPES[char])
 
-const serializers = {
+const components: Partial<PortableTextHtmlComponents> = {
+    escapeHTML,
     marks: {
-        link: (props: LinkProps) =>
-            h(
-                'a',
-                { target: '_blank', rel: 'noreferrer', href: props.mark.href },
-                props.children
-            )
+        link: ({ children, value }) => {
+            const href = value?.href ?? ''
+            return uriLooksSafe(href)
+                ? `<a target="_blank" rel="noreferrer" href="${escapeHTML(href)}">${children}</a>`
+                : children
+        }
+    },
+    block: ({ children, value }) => {
+        const style = value.style || 'normal'
+        return style === 'blockquote'
+            ? `<blockquote>${children}</blockquote>`
+            : `<p class="${escapeHTML(style)}">${children}</p>`
     },
     types: {
-        block: (props: BlockProps) => {
-            const style = props.node.style || 'normal'
-            return style === 'blockquote'
-                ? h('blockquote', {}, props.children)
-                : h('p', { className: style }, props.children)
-        },
-        horizontalRule: (props: { node: { spacer?: boolean } }) => {
-            const className = props.node.spacer ? 'my-8' : ''
-            return h('hr', { className })
-        }
+        horizontalRule: ({ value }) => (value.spacer ? '<hr class="my-8"/>' : '<hr/>')
     }
 }
 

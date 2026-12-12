@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { LANGUAGE } from "$lib/enums"
-  import type { Page } from "@sanity-types"
-  import type { Labels } from "$lib/types"
-  import { conversationsActive, horizonallyScrolled } from "$lib/stores"
+  import { LANGUAGE } from "#lib/enums/index.ts"
+  import type { Page } from "#lib/types/sanity.types.ts"
+  import type { Labels } from "#lib/types/index.ts"
+  import { conversationsActive, horizonallyScrolled } from "#lib/stores/index.ts"
 
-  import PageLink from "$lib/components/Navigation/PageLink.svelte"
+  import PageLink from "#lib/components/Navigation/PageLink.svelte"
 
   export let language: LANGUAGE
   export let pages: Page[]
@@ -31,9 +31,7 @@
   {/if}
 </div>
 
-<style lang="scss">
-  @import "../../styles/index.scss";
-
+<style>
   .nav-bar {
     position: absolute;
     bottom: var(--total-margin);
@@ -43,7 +41,7 @@
     justify-content: space-between;
     z-index: var(--z-nav);
 
-    @include screen-size("phone") {
+    @media (max-width: 800px) {
       display: none;
     }
 

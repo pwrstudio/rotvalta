@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { LANGUAGE } from "$lib/enums"
-  import type { Conversation } from "@sanity-types"
+  import { LANGUAGE } from "#lib/enums/index.ts"
+  import type { Conversation } from "#lib/types/sanity.types.ts"
   import { goto } from "$app/navigation"
 
-  import X from "$lib/components/Graphics/X.svelte"
-  import VideoPlayer from "$lib/components/VideoPlayer/VideoPlayer.svelte"
+  import X from "#lib/components/Graphics/X.svelte"
+  import VideoPlayer from "#lib/components/VideoPlayer/VideoPlayer.svelte"
 
   export let page: Conversation
   export let language: LANGUAGE
@@ -17,7 +17,7 @@
 
   function closePopUp(event: MouseEvent) {
     if (event.target === event.currentTarget) {
-      goto(href, { noScroll: true })
+      goto(href, { reset: false })
     }
   }
 </script>
@@ -31,9 +31,7 @@
   </div>
 </div>
 
-<style lang="scss">
-  @import "../../styles/index.scss";
-
+<style>
   .pop-up-container {
     position: fixed;
     z-index: var(--z-modal);
@@ -56,7 +54,7 @@
       position: relative;
       display: flex;
 
-      @include screen-size("phone") {
+      @media (max-width: 800px) {
         height: 100dvh;
         width: 100dvw;
         max-width: 100dvw;
@@ -71,7 +69,7 @@
         right: 5px;
         color: var(--accent-color);
 
-        @include screen-size("phone") {
+        @media (max-width: 800px) {
           top: 15px;
           right: 20px;
         }

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { LANGUAGE } from "$lib/enums"
-  import type { Page } from "@sanity-types"
+  import { LANGUAGE } from "#lib/enums/index.ts"
+  import type { Page } from "#lib/types/sanity.types.ts"
 
-  import X from "$lib/components/Graphics/X.svelte"
-  import MenuItem from "$lib/components/Navigation/MenuItem.svelte"
-  import Hamburger from "$lib/components/Graphics/Hamburger.svelte"
+  import X from "#lib/components/Graphics/X.svelte"
+  import MenuItem from "#lib/components/Navigation/MenuItem.svelte"
+  import Hamburger from "#lib/components/Graphics/Hamburger.svelte"
 
   export let language: LANGUAGE
   export let pages: Page[]
@@ -47,9 +47,7 @@
   </button>
 {/if}
 
-<style lang="scss">
-  @import "../../styles/index.scss";
-
+<style>
   .menu-toggle {
     position: fixed;
     z-index: var(--z-nav);
@@ -62,7 +60,7 @@
       color: var(--accent-color);
     }
 
-    @include screen-size("phone") {
+    @media (max-width: 800px) {
       display: block;
     }
   }
@@ -77,7 +75,7 @@
     display: none;
     background: var(--background-color);
 
-    @include screen-size("phone") {
+    @media (max-width: 800px) {
       display: block;
     }
 

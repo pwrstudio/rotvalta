@@ -17,7 +17,7 @@ export function replaceNbspInText(array: any[]) {
     if (!array) return []
     return array.map(item => {
         if (item.children && Array.isArray(item.children)) {
-        item.children = item.children.map(child => {
+        item.children = item.children.map((child: any) => {
             if (child.text && typeof child.text === "string") {
             child.text = child.text.replace(/\u00A0/g, " ") // Replace non-breaking space with a regular space
             }

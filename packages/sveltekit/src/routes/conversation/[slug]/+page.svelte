@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { LANGUAGE } from "$lib/enums"
-  import type { Conversation } from "@sanity-types"
-  import { languageStore } from "$lib/stores"
+  import { LANGUAGE } from "#lib/enums/index.ts"
+  import type { Conversation } from "#lib/types/sanity.types.ts"
+  import { languageStore } from "#lib/stores/index.ts"
   languageStore.set(LANGUAGE.SWEDISH)
 
-  import PopUpConversation from "$lib/components/PopUp/PopUpConversation.svelte"
-  import Metadata from "$lib/components/Metadata/Metadata.svelte"
+  import PopUpConversation from "#lib/components/PopUp/PopUpConversation.svelte"
+  import Metadata from "#lib/components/Metadata/Metadata.svelte"
 
   export let data: {
     conversation: Conversation

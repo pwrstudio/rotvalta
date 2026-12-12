@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from "$app/navigation"
-  import { LANGUAGE } from "$lib/enums"
-  import type { Page } from "@sanity-types"
+  import { LANGUAGE } from "#lib/enums/index.ts"
+  import type { Page } from "#lib/types/sanity.types.ts"
   import { createEventDispatcher } from "svelte"
   const dispatch = createEventDispatcher()
 
@@ -26,7 +26,7 @@
   {directTitle ?? title}
 </button>
 
-<style lang="scss">
+<style>
   .page-link {
     margin-right: 20px;
     color: var(--foreground-color);

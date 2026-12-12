@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { ArchivalNote, FieldNote } from "@sanity-types"
-  import { LANGUAGE } from "$lib/enums"
-  import { urlFor } from "$lib/modules/sanity"
+  import type { ArchivalNote, FieldNote } from "#lib/types/sanity.types.ts"
+  import { LANGUAGE } from "#lib/enums/index.ts"
+  import { urlFor } from "#lib/modules/sanity/index.ts"
 
   export let language: LANGUAGE
   export let note: FieldNote | ArchivalNote
@@ -18,7 +18,7 @@
   <img {src} alt={title} draggable="false" />
 </a>
 
-<style lang="scss">
+<style>
   :root {
     --small-width: 120px;
     --normal-width: 160px;

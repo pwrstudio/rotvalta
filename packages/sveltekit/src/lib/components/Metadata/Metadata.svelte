@@ -4,10 +4,10 @@
     ArchivalNote,
     FieldNote,
     Conversation,
-  } from "@sanity-types"
-  import { LANGUAGE } from "$lib/enums"
+  } from "#lib/types/sanity.types.ts"
+  import { LANGUAGE } from "#lib/enums/index.ts"
   import { isEmpty, truncate } from "lodash-es"
-  import { toPlainText, urlFor } from "$lib/modules/sanity"
+  import { toPlainText, urlFor } from "#lib/modules/sanity/index.ts"
 
   export let page: Page | ArchivalNote | FieldNote | Conversation | undefined =
     undefined

@@ -59,7 +59,7 @@ export default {
                         select: {
                             spacer: 'spacer'
                         },
-                        prepare: ({ spacer }) => ({
+                        prepare: ({ spacer }: { spacer?: boolean }) => ({
                             title: 'Horizontal Rule',
                             subtitle: spacer ? 'With spacing' : 'No spacing'
                         })

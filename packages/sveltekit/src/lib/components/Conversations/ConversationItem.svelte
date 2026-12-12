@@ -1,10 +1,10 @@
 <script lang="ts">
-  import type { Conversation } from "@sanity-types"
-  import { LANGUAGE } from "$lib/enums"
-  import { urlFor } from "$lib/modules/sanity"
-  import { renderBlockText } from "$lib/modules/sanity"
+  import type { Conversation } from "#lib/types/sanity.types.ts"
+  import { LANGUAGE } from "#lib/enums/index.ts"
+  import { urlFor } from "#lib/modules/sanity/index.ts"
+  import { renderBlockText } from "#lib/modules/sanity/index.ts"
 
-  import VideoPosterImage from "$lib/components/Conversations/VideoPosterImage.svelte"
+  import VideoPosterImage from "#lib/components/Conversations/VideoPosterImage.svelte"
 
   export let language: LANGUAGE
   export let conversation: Conversation
@@ -35,7 +35,7 @@
   </div>
 </div>
 
-<style lang="scss">
+<style>
   .conversation-item {
     display: flex;
     margin-bottom: var(--total-margin);
@@ -45,14 +45,6 @@
       flex: 1;
       padding-right: var(--outer-margin);
       font-size: var(--font-size-normal);
-    }
-
-    a {
-      img {
-        &:hover {
-          opacity: 0.8;
-        }
-      }
     }
   }
 </style>

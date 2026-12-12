@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Logo } from "$lib/types"
-  import LogoItem from "$lib/components/About/LogoItem.svelte"
+  import type { Logo } from "#lib/types/index.ts"
+  import LogoItem from "#lib/components/About/LogoItem.svelte"
 
   export let logos: Logo[] | undefined
 </script>
@@ -13,7 +13,7 @@
   </div>
 {/if}
 
-<style lang="scss">
+<style>
   .logos-container {
     display: flex;
     gap: 10px;

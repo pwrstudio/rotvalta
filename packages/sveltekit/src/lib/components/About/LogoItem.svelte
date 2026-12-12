@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { urlFor } from "$lib/modules/sanity"
-  import type { Logo } from "$lib/types"
+  import { urlFor } from "#lib/modules/sanity/index.ts"
+  import type { Logo } from "#lib/types/index.ts"
   export let logo: Logo
 
   const href = logo.link
@@ -12,7 +12,7 @@
   <img {src} {alt} />
 </a>
 
-<style lang="scss">
+<style>
   .logo {
     display: block;
     width: 80px;

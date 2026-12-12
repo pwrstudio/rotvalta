@@ -5,5 +5,9 @@ export default defineCliConfig({
     projectId: '4bkz3reu',
     dataset: 'production',
   },
-  studioHost: 'rotvalta'
+  studioHost: 'rotvalta',
+  typegen: {
+    // Generated types live in the frontend package, which is their only consumer
+    generates: '../sveltekit/src/lib/types/sanity.types.ts',
+  },
 })

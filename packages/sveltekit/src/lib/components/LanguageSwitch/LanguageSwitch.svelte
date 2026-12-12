@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { LANGUAGE } from "$lib/enums"
+  import { LANGUAGE } from "#lib/enums/index.ts"
   export let language: LANGUAGE
 </script>
 
@@ -9,7 +9,7 @@
   <a href="/en" class="link" class:active={language === LANGUAGE.ENGLISH}>EN</a>
 </div>
 
-<style lang="scss">
+<style>
   .language-switch {
     position: absolute;
     z-index: var(--z-nav);

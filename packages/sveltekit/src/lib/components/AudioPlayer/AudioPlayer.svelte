@@ -131,11 +131,6 @@
     transition: width 0.1s linear;
   }
 
-  p {
-    margin: 0;
-    font-size: 0.9rem;
-  }
-
   .title {
     margin-bottom: 10px;
     margin-top: 10px;

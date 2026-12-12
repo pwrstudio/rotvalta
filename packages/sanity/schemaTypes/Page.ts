@@ -1,5 +1,7 @@
 import { MdEditDocument } from "react-icons/md"
 
+type LayoutContext = { document?: { layout?: string } }
+
 export default {
     title: 'Page',
     name: 'page',
@@ -63,7 +65,7 @@ export default {
             description: 'URL for vimeo or youtube video.',
             name: 'videoUrl',
             type: 'url',
-            hidden: ({document}) => document?.layout !== 'video'
+            hidden: ({document}: LayoutContext) => document?.layout !== 'video'
         },
         {
             title: 'Video aspect ratio',
@@ -76,7 +78,7 @@ export default {
                     { title: '4:3', value: '4-3' },
                 ],
             },
-            hidden: ({document}) => document?.layout !== 'video'        
+            hidden: ({document}: LayoutContext) => document?.layout !== 'video'        
         },
         {
             title: 'Audio file (mp3 format)',
@@ -85,27 +87,27 @@ export default {
             options: {
                 accept: 'audio/*',
             },
-            hidden: ({document}) => !['audio', 'audio-and-image'].includes(document?.layout ?? "")
+            hidden: ({document}: LayoutContext) => !['audio', 'audio-and-image'].includes(document?.layout ?? "")
         },
         {
             title: "Audio title",
             name: "audioTitle",
             type: "string",
-            hidden: ({document}) => !['audio', 'audio-and-image'].includes(document?.layout ?? "")
+            hidden: ({document}: LayoutContext) => !['audio', 'audio-and-image'].includes(document?.layout ?? "")
         },
         {
             title: 'Content (Swedish)',
             name: 'content_se',
             type: 'contentEditor',
             group: 'se',
-            hidden: ({document}) => !['text-and-image', 'only-text'].includes(document?.layout ?? "")
+            hidden: ({document}: LayoutContext) => !['text-and-image', 'only-text'].includes(document?.layout ?? "")
         },
         {
             title: 'Content (English)',
             name: 'content_en',
             type: 'contentEditor',
             group: 'en',
-            hidden: ({document}) => !['text-and-image', 'only-text'].includes(document?.layout ?? "")
+            hidden: ({document}: LayoutContext) => !['text-and-image', 'only-text'].includes(document?.layout ?? "")
         },
         {
             title: 'Slug',

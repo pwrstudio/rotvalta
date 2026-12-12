@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { LANGUAGE } from "$lib/enums"
-  import type { FieldNote, ArchivalNote, Page } from "@sanity-types"
-  import { renderBlockText, urlFor } from "$lib/modules/sanity"
+  import { LANGUAGE } from "#lib/enums/index.ts"
+  import type { FieldNote, ArchivalNote, Page } from "#lib/types/sanity.types.ts"
+  import { renderBlockText, urlFor } from "#lib/modules/sanity/index.ts"
   import { goto } from "$app/navigation"
-  import { replaceNbspInText } from "$lib/modules/utils"
+  import { replaceNbspInText } from "#lib/modules/utils/index.ts"
 
-  import X from "$lib/components/Graphics/X.svelte"
-  import VideoPlayer from "$lib/components/VideoPlayer/VideoPlayer.svelte"
-  import AudioPlayer from "$lib/components/AudioPlayer/AudioPlayer.svelte"
+  import X from "#lib/components/Graphics/X.svelte"
+  import VideoPlayer from "#lib/components/VideoPlayer/VideoPlayer.svelte"
+  import AudioPlayer from "#lib/components/AudioPlayer/AudioPlayer.svelte"
 
   export let page: (FieldNote | ArchivalNote | Page) & {
     audioFileUrl?: string
@@ -34,7 +34,7 @@
 
   function closePopUp(event: MouseEvent) {
     if (event.target === event.currentTarget) {
-      goto(href, { noScroll: true })
+      goto(href, { reset: false })
     }
   }
 </script>
@@ -126,9 +126,7 @@
   </div>
 </div>
 
-<style lang="scss">
-  @import "../../styles/index.scss";
-
+<style>
   .pop-up-container {
     position: fixed;
     z-index: var(--z-modal);
@@ -152,7 +150,7 @@
       display: flex;
       width: auto;
 
-      @include screen-size("phone") {
+      @media (max-width: 800px) {
         display: block;
         overflow-y: auto;
         padding-bottom: 10em;
@@ -171,7 +169,7 @@
         right: 5px;
         color: var(--accent-color);
 
-        @include screen-size("phone") {
+        @media (max-width: 800px) {
           position: fixed;
           top: 15px;
           right: 20px;
@@ -185,7 +183,7 @@
       .column {
         width: 50%;
 
-        @include screen-size("phone") {
+        @media (max-width: 800px) {
           width: 100%;
         }
 
@@ -203,18 +201,7 @@
             margin-right: auto;
           }
 
-          &.audio-and-image {
-            img {
-              max-height: calc(100% - 80px);
-              min-width: 460px;
-
-              @include screen-size("phone") {
-                max-height: 400px;
-              }
-            }
-          }
-
-          @include screen-size("phone") {
+          @media (max-width: 800px) {
             margin-bottom: var(--total-margin);
           }
         }
@@ -225,7 +212,7 @@
           position: relative;
           top: -5px;
 
-          @include screen-size("phone") {
+          @media (max-width: 800px) {
             overflow-y: unset;
           }
 
@@ -235,8 +222,8 @@
 
           .content {
             white-space: normal;
-            // overflow-wrap: break-word;
-            // hyphens: auto;
+            /* overflow-wrap: break-word; */
+            /* hyphens: auto; */
           }
         }
       }
@@ -244,7 +231,7 @@
       &.only-text {
         width: 70ch;
 
-        @include screen-size("phone") {
+        @media (max-width: 800px) {
           height: 100dvh;
           width: 100dvw;
         }
@@ -267,7 +254,7 @@
         max-height: 80dvh;
         overflow: hidden;
 
-        @include screen-size("phone") {
+        @media (max-width: 800px) {
           max-height: 100dvh;
           height: 100dvh;
           width: 100dvw;
@@ -289,17 +276,11 @@
           justify-content: center;
           align-items: center;
 
-          img,
-          .video-player {
+          img {
             max-height: 60dvh;
             width: auto;
             max-width: 100%;
             object-fit: contain;
-          }
-
-          .audio-player {
-            width: 100%;
-            min-width: 0;
           }
         }
       }

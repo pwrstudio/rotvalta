@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { LANGUAGE } from "$lib/enums"
-  import type { Conversation } from "@sanity-types"
-  import { splitArray } from "$lib/modules/utils"
+  import { LANGUAGE } from "#lib/enums/index.ts"
+  import type { Conversation } from "#lib/types/sanity.types.ts"
+  import { splitArray } from "#lib/modules/utils/index.ts"
 
-  import ConversationItem from "$lib/components/Conversations/ConversationItem.svelte"
+  import ConversationItem from "#lib/components/Conversations/ConversationItem.svelte"
 
   export let language: LANGUAGE
   export let conversations: Conversation[]
@@ -27,9 +27,7 @@
   </div>
 </div>
 
-<style lang="scss">
-  @import "../../styles/index.scss";
-
+<style>
   .conversations-container {
     border-top: 1px solid var(--accent-color);
     padding-inline: var(--total-margin);
@@ -38,7 +36,7 @@
     display: inline-flex;
     padding-bottom: var(--double-total-margin);
 
-    @include screen-size("phone") {
+    @media (max-width: 800px) {
       flex-wrap: wrap;
       height: auto;
     }
@@ -47,7 +45,7 @@
       width: 50%;
       height: 100%;
 
-      @include screen-size("phone") {
+      @media (max-width: 800px) {
         width: 100%;
         height: auto;
       }
@@ -56,7 +54,7 @@
         border-right: 1px solid var(--accent-color);
         padding-right: var(--total-margin);
 
-        @include screen-size("phone") {
+        @media (max-width: 800px) {
           border-right: unset;
           padding-right: 0;
         }
@@ -65,7 +63,7 @@
       &.second {
         padding-left: var(--total-margin);
 
-        @include screen-size("phone") {
+        @media (max-width: 800px) {
           padding-left: 0;
         }
       }

@@ -1,4 +1,4 @@
-import { LANGUAGE } from '$lib/enums'
+import { LANGUAGE } from '#lib/enums/index.ts'
 import type { Writable } from 'svelte/store'
 import { writable } from 'svelte/store'
 

@@ -1,7 +1,7 @@
 import type { PageLoad } from './$types';
-import { loadData } from '$lib/modules/sanity';
-import { queries } from '$lib/groq';
-import type { Conversation } from '@sanity-types';
+import { loadData } from '#lib/modules/sanity/index.ts';
+import { queries } from '#lib/groq/index.ts';
+import type { Conversation } from '#lib/types/sanity.types.ts';
 
 /** @type {import('./$types').PageLoad} */
 export const load = (async ({params}) => {

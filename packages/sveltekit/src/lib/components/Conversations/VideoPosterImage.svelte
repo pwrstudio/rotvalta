@@ -10,7 +10,7 @@
   <div class="play-button"><PlayButton /></div>
 </div>
 
-<style lang="scss">
+<style>
   .video-poster-image {
     position: relative;
     color: var(--background-color);

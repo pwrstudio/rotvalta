@@ -8,7 +8,7 @@
   <polygon points="18,14 32,24 18,34" />
 </svg>
 
-<style lang="scss">
+<style>
   svg {
     circle,
     polygon {
