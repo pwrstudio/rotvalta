@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fly } from "svelte/transition"
   import PlaceMap, {
     type Focus,
     type Overlay,
@@ -72,6 +73,23 @@
   let selected: string | null = $state(null)
 
   const current = $derived(notes.find((note) => note._id === selected) ?? null)
+
+  // Each note opens at its top, also when switching from one read further down.
+  let panel: HTMLElement | undefined = $state()
+  $effect(() => {
+    if (selected && panel) panel.scrollTop = 0
+  })
+
+  // On a phone the panel slides up from the bottom edge; on desktop it just
+  // appears.
+  function slide(node: Element) {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    return fly(node, {
+      y: "100%",
+      opacity: 1,
+      duration: phone && !still ? 350 : 0,
+    })
+  }
 </script>
 
 <svelte:head>
@@ -93,7 +111,7 @@
   </div>
 
   {#if current}
-    <aside aria-live="polite">
+    <aside aria-live="polite" bind:this={panel} transition:slide>
       <button class="close" onclick={() => (selected = null)} aria-label="Stäng">×</button>
       <h2>{current.title_se}</h2>
       <img src={urlFor(current.mainImage).width(800).url()} alt="" />
@@ -172,7 +190,12 @@
       bottom: 0;
       width: auto;
       min-height: 35dvh;
+      /* Stops short of the top so the title over the map stays visible. */
+      max-height: calc(
+        100dvh - var(--outer-margin) * 2 - var(--font-size-mid) * 1.5
+      );
       border-width: 1px 0 0;
+      overscroll-behavior: contain;
     }
   }
 </style>
